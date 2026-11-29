@@ -63,7 +63,7 @@
  #proyectos .projects-grid{grid-template-columns:1fr}
  #proyectos .projects-grid article:first-child{grid-column:span 1}
 }
-</style><section class="invest" id="compras"><div class="wrap"><div class="enter"><div class="tag">Plan de inversión</div><h2>Equipar el trabajo.</h2><p>Equipamiento, herramientas y gestión comercial para la puesta en marcha. Valores estimados en pesos chilenos.</p></div><style>.budget-scenarios{margin:34px 0}.budget-scenarios h3{font-size:clamp(25px,3vw,38px);letter-spacing:-.04em}.budget-scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.budget-scenario-card{border:2px solid #d2bedf;border-radius:24px;background:#fcf7f2;padding:24px;min-width:0}.budget-scenario-card[data-active="true"]{border-color:#392247;background:#ede1f6}.budget-scenario-card button{display:block;width:100%;text-align:left;background:transparent;color:#32213f;border:0;padding:0;cursor:pointer;font:inherit}.budget-scenario-card button:focus-visible{outline:3px solid #8156a7;outline-offset:6px}.budget-scenario-card button span{display:block;font-weight:750;font-size:14px}.budget-scenario-card button strong{display:block;font-size:30px;margin:6px 0 20px;line-height:1.15}.budget-scenario-card dl{margin:0}.budget-scenario-card dl div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 14px;margin:12px 0}.budget-scenario-card dt{font-size:15px}.budget-scenario-card dd{margin:0;font-size:22px;font-weight:800}.budget-scenario-card p{font-size:14px;line-height:1.5}.budget-scenario-card .budget-status{font-size:18px;font-weight:800;border-top:1px solid #d2bedf;padding-top:18px}#activeBudgetLabel{font-weight:800}@media(max-width:650px){.budget-scenario-grid{grid-template-columns:1fr}.budget-scenario-card{padding:22px}}</style><section class="budget-scenarios" aria-labelledby="budget-scenarios-title"><h3 id="budget-scenarios-title">Dos presupuestos para decidir</h3><p>El disco externo está fuera de ambos. Selecciona un escenario para ver sus partidas y la recuperación de inversión.</p><div class="budget-scenario-grid"><article class="budget-scenario-card" data-budget-card="1"><button type="button" data-budget-choice="1" aria-pressed="true"><span>Escenario 1</span><strong>Con mini PC</strong></button><dl><div><dt>Total de compras</dt><dd id="budget1Total"></dd></div><div><dt>Tu desembolso estimado</dt><dd id="budget1Own"></dd></div></dl><p class="budget-status" id="budget1Status"></p><p id="budget1Detail"></p></article><article class="budget-scenario-card" data-budget-card="2"><button type="button" data-budget-choice="2" aria-pressed="false"><span>Escenario 2</span><strong>Sin mini PC</strong></button><dl><div><dt>Total de compras</dt><dd id="budget2Total"></dd></div><div><dt>Tu desembolso estimado</dt><dd id="budget2Own"></dd></div></dl><p class="budget-status" id="budget2Status"></p><p id="budget2Detail"></p></article></div><p id="activeBudgetLabel" role="status"></p></section><div class="investment-callout">
+</style><section class="invest" id="compras"><div class="wrap"><div class="enter"><div class="tag">Plan de inversión</div><h2>Equipar el trabajo.</h2><p>Equipamiento, herramientas y gestión comercial para la puesta en marcha. Valores estimados en pesos chilenos.</p></div><style>.budget-scenarios{margin:34px 0}.budget-scenarios h3{font-size:clamp(25px,3vw,38px);letter-spacing:-.04em}.budget-scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.budget-scenario-card{border:2px solid #d2bedf;border-radius:24px;background:#fcf7f2;padding:24px;min-width:0}.budget-scenario-card[data-active="true"]{border-color:#392247;background:#ede1f6}.budget-scenario-card button{display:block;width:100%;text-align:left;background:transparent;color:#32213f;border:0;padding:0;cursor:pointer;font:inherit}.budget-scenario-card button:focus-visible{outline:3px solid #8156a7;outline-offset:6px}.budget-scenario-card button span{display:block;font-weight:750;font-size:14px}.budget-scenario-card button strong{display:block;font-size:30px;margin:6px 0 20px;line-height:1.15}.budget-scenario-card dl{margin:0}.budget-scenario-card dl div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 14px;margin:12px 0}.budget-scenario-card dt{font-size:15px}.budget-scenario-card dd{margin:0;font-size:22px;font-weight:800}.budget-scenario-card p{font-size:14px;line-height:1.5}.budget-scenario-card .budget-status{font-size:18px;font-weight:800;border-top:1px solid #d2bedf;padding-top:18px}#activeBudgetLabel{font-weight:800}@media(max-width:650px){.budget-scenario-grid{grid-template-columns:1fr}.budget-scenario-card{padding:22px}}</style><section class="budget-scenarios" aria-labelledby="budget-scenarios-title"><h3 id="budget-scenarios-title">Dos presupuestos para decidir</h3><p>Ambos incluyen dos monitores y SSD interno Maxell de 240 GB; el disco externo está fuera. Selecciona un escenario para ver sus partidas y la recuperación de inversión.</p><div class="budget-scenario-grid"><article class="budget-scenario-card" data-budget-card="1"><button type="button" data-budget-choice="1" aria-pressed="true"><span>Escenario 1</span><strong>Con mini PC</strong></button><dl><div><dt>Total de compras</dt><dd id="budget1Total"></dd></div><div><dt>Tu desembolso estimado</dt><dd id="budget1Own"></dd></div></dl><p class="budget-status" id="budget1Status"></p><p id="budget1Detail"></p></article><article class="budget-scenario-card" data-budget-card="2"><button type="button" data-budget-choice="2" aria-pressed="false"><span>Escenario 2</span><strong>Sin mini PC</strong></button><dl><div><dt>Total de compras</dt><dd id="budget2Total"></dd></div><div><dt>Tu desembolso estimado</dt><dd id="budget2Own"></dd></div></dl><p class="budget-status" id="budget2Status"></p><p id="budget2Detail"></p></article></div><p id="activeBudgetLabel" role="status"></p></section><div class="investment-callout">
  <div><div class="tag">Costo total cotizado, impuestos incluidos cuando aplican</div><strong id="purchaseTotal"></strong></div>
  <p class="summary">Suma de las partidas del escenario seleccionado, incluyendo una reserva provisional para contratar una agencia de marketing. Incluye lo que financiaría Sercotec y lo que pagaría CALFERS.</p>
 </div>
@@ -603,18 +603,18 @@ const purchases=[
   "https://invasiongamer.com/pc-gamer-field-ryzen-5-7500f-ryzen-7-8700f-rtx-5070-12gb"
  ],
  [
-  "Tres monitores LG 27G411A-B y brazo doble",
-  "Tres monitores LG de 27 pulgadas, IPS Full HD, hasta 144 Hz. El Exelink EXSB2 sostiene dos pantallas; la tercera se usa con su base original. Confirmar VESA y carga por brazo.",
-  380160,
-  "PC Factory: 3 × $113.390, otros medios de pago. Brazo doble MyShop: $39.990, precio del carro",
+  "Dos monitores LG 27G411A-B y brazo doble",
+  "Dos monitores LG de 27 pulgadas, IPS Full HD, hasta 144 Hz, con brazo doble Exelink EXSB2. Confirmar VESA y carga por brazo.",
+  266770,
+  "PC Factory: 2 × $113.390, otros medios de pago. Brazo doble MyShop: $39.990, pendiente de confirmar precio para otros medios de pago",
   "https://www.pcfactory.cl/producto/55093-lg-monitor-gamer-lg-27-fhd-144-hz-ips-27g411a-b-awh"
  ],
  [
-  "Respaldo externo retirado",
-  "No se incluye la compra del disco externo Toshiba de 2 TB en este presupuesto.",
-  0,
-  "Retirado del plan",
-  ""
+  "SSD interno Maxell · 240 GB SATA III",
+  "Almacenamiento auxiliar para documentos, repositorios y proyectos. SSD interno de 2,5 pulgadas; confirmar puertos SATA, alimentación, montaje y cable de datos en el Field. No es un respaldo externo.",
+  46390,
+  "PC Factory · $46.390, otros medios de pago · ID 57941",
+  "https://www.pcfactory.cl/producto/57941-maxell-unidad-ssd-240gb-sata-iii-2-5"
  ],
  [
   "UPS Spektra · 600 VA / 360 W",
@@ -693,7 +693,7 @@ const partRoutes=["maquina-de-trabajo","monitor","ssd-externo","proteccion-elect
 const purchaseRows=purchases.map(([name,use,price,source,url],i)=>'<tr><td data-label="Partida"><a class="part-open" href="inversion/'+partRoutes[i]+'.html">'+name+' <span aria-hidden="true">→</span></a><small>'+(partRoutes[i]==='herramientas-y-nube'?'Infraestructura propia':i<10?'Inversión propuesta':'Gestión propuesta')+'</small></td><td data-label="Uso en CALFERS">'+use+'</td><td data-label="Referencia">'+(url?'<a href="'+url+'" target="_blank" rel="noopener">'+source+' ↗</a>':source)+'</td><td data-label="Monto estimado">'+(price===null?'Fuera del total':field('purchase'+i,price,name))+'</td></tr>');
 const purchaseGroups=[
  ['Equipos y estación de trabajo',[0,1,6],'equipos'],
- ['Infraestructura y automatización',[3,4,7,8]],
+ ['Infraestructura y automatización',[2,3,4,7,8]],
  ['Marketing y material comercial',[10]],
  ['Formalización y registro de marca',[9,11],'formalizacion']
 ];
