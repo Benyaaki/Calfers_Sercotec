@@ -67,19 +67,19 @@
  <div><div class="tag">Costo total cotizado, impuestos incluidos cuando aplican</div><strong id="purchaseTotal"></strong></div>
  <p class="summary">Suma de los precios de las 11 partidas, incluyendo una reserva provisional para contratar una agencia de marketing. Incluye lo que financiaría Sercotec y lo que pagaría CALFERS.</p>
 </div>
-<p class="summary">Carro MyShop: <strong>$2.146.560</strong> por PC, silla, mouse, brazo doble y dos cables. Precios de efectivo o transferencia; confirmar condiciones para compra asistida y despacho del carro completo.</p>
+<p class="summary">PC Field de Invasión Gamer: <strong>$2.029.900</strong> por transferencia. MyShop: <strong>$266.570</strong> por silla, mouse, brazo doble y dos cables. Se mantiene el disco externo de respaldo.</p>
 <section class="budget-breakdown" aria-labelledby="budget-title">
  <h3 id="budget-title">¿Quién paga cada monto?</h3>
  <div class="budget-plan">
   <div><small>Subsidio estimado de Sercotec</small><strong id="estimatedSubsidy"></strong><p>Lo que cubriría Sercotec para las partidas actuales. Es la suma de inversión y gestión empresarial de abajo.</p></div>
   <div><small>Inversión con subsidio</small><strong id="investmentSubsidy"></strong><p>Dinero de Sercotec para equipos, periféricos, red y el registro de la marca como activo intangible.</p></div>
   <div><small>Gestión empresarial con subsidio</small><strong id="managementSubsidy"></strong><p>Dinero de Sercotec para agencia de marketing y formalización de CALFERS.</p></div>
-  <div><small>Saldo por asignar / excedente</small><strong id="subsidyBalance"></strong><p>Un saldo negativo indica el excedente sobre el subsidio de $3.000.000 que se cubre con recursos propios.</p></div>
-  <div><small>Total a pagar por CALFERS</small><strong id="ownBudget"></strong><p><span id="ownContribution"></span> de aporte empresarial (3% del subsidio estimado) y <span id="ownTaxes"></span> de impuestos estimados.</p></div>
+  <div><small>Saldo por asignar / exceso neto</small><strong id="subsidyBalance"></strong><p>Positivo: subsidio por asignar. Negativo: costo neto adicional tras cubrir el subsidio y el aporte del 3%; el IVA se muestra aparte.</p></div>
+  <div><small>Total a pagar por CALFERS</small><strong id="ownBudget"></strong><p><span id="ownContribution"></span> de aporte obligatorio, <span id="ownTaxes"></span> de impuestos y <span id="ownExtra"></span> de costo neto adicional.</p></div>
  </div>
  <details class="budget-method"><summary>Cómo se calcularon los montos</summary>
-  <p>La cotización bruta suma <strong id="grossInvestment"></strong> en partidas de inversión y <strong id="grossManagement"></strong> en partidas de gestión. Para estimar el subsidio, se retira el IVA del 19% de los precios brutos de equipos, periféricos, cableado y marketing, y se divide el costo neto por 1,03. Registro de marca y firma notarial se mantienen al precio informado, sujetos al respaldo y tratamiento tributario de cada proveedor. Los subtotales se redondean al peso.</p>
-  <p>Se mantiene un mini PC para hosting y se retira el mini PC de IA. El saldo pendiente queda disponible para completar el plan; todavía no se asigna a nuevas compras.</p>
+  <p>Inversión bruta: <strong id="grossInvestment"></strong>. Gestión bruta: <strong id="grossManagement"></strong>. Se separa el IVA incluido (bruto × 19/119); el mini PC conserva los $49.402 de impuestos de su checkout. Marca y notaría se tratan sin IVA para esta estimación.</p>
+  <p>Subsidio limitado a $3.000.000, inversión hasta $2.800.000 y gestión entre $200.000 y $500.000. El aporte es el 3% del subsidio efectivamente asignado: $90.000 al utilizarlo completo. Impuestos y cualquier exceso se pagan aparte. Importación, derechos finales de marca y precios quedan sujetos a respaldo y aprobación del operador. <a href="https://www.sercotec.cl/wp-content/uploads/2026/08/Bases-Capital-Semilla-Modo-Empleo-O%C2%B4Higgins-2026-1.pdf" target="_blank" rel="noopener">Bases oficiales, puntos 1.1, 1.5, 1.7 y 5.2 ↗</a></p>
  </details>
 </section>
 <div id="purchases"></div><input type="hidden" id="originalInvest"><input type="hidden" id="originalManage"><p id="originalResult" hidden></p>
@@ -855,18 +855,20 @@ function render(){
  const netInvestment=otherTaxableInvestment/taxFactor+serverPrice+automationPrice-miniPcTaxes+investmentPrices[9];
  const [marketing,formalization]=managementPrices;
  const netManagement=marketing/taxFactor+formalization;
- const investmentSubsidy=Math.round(netInvestment/(1+contributionRate));
- const managementSubsidy=Math.round(netManagement/(1+contributionRate));
+ const managementSubsidy=Math.round(Math.min(netManagement/(1+contributionRate),500000,budgetLimit));
+ const investmentSubsidy=Math.round(Math.min(netInvestment/(1+contributionRate),2800000,budgetLimit-managementSubsidy));
  const subsidy=investmentSubsidy+managementSubsidy;
  const contribution=Math.round(subsidy*contributionRate);
  const investment=sum(investmentPrices),management=sum(managementPrices);
  const total=investment+management;
+ const taxes=Math.round(total-netInvestment-netManagement);
+ const extra=Math.max(0,total-subsidy-contribution-taxes);
  const finalTrademarkRights=144880;
  const investmentWithoutRights=Math.round((netInvestment-finalTrademarkRights)/(1+contributionRate));
  const amounts={
   purchaseTotal:total,estimatedSubsidy:subsidy,investmentSubsidy,managementSubsidy,
-  subsidyBalance:budgetLimit-subsidy,ownBudget:total-Math.min(subsidy,budgetLimit),ownContribution:contribution,
-  ownTaxes:total-subsidy-contribution,grossInvestment:investment,grossManagement:management,
+  subsidyBalance:extra>0?-extra:budgetLimit-subsidy,ownBudget:total-subsidy,ownContribution:contribution,
+  ownTaxes:taxes,ownExtra:extra,grossInvestment:investment,grossManagement:management,
   subsidyBalanceWithoutRights:budgetLimit-investmentWithoutRights-managementSubsidy
  };
  Object.entries(amounts).forEach(([id,amount])=>{if(one('#'+id))one('#'+id).textContent=clp(amount)});
