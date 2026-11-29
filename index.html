@@ -67,7 +67,7 @@
  <div><div class="tag">Costo total cotizado, impuestos incluidos cuando aplican</div><strong id="purchaseTotal"></strong></div>
  <p class="summary">Suma de los precios de las 11 partidas, incluyendo una reserva provisional para contratar una agencia de marketing. Incluye lo que financiaría Sercotec y lo que pagaría CALFERS.</p>
 </div>
-<p class="summary">PC Field de Invasión Gamer: <strong>$2.172.000</strong> con tarjeta. MyShop (precios pendientes de validar para otros medios de pago): <strong>$266.570</strong> por silla, mouse, brazo doble y dos cables. Se mantiene el disco externo de respaldo. El total es provisional hasta confirmar precios sin descuento por transferencia de silla, mouse, brazo y cables de MyShop.</p>
+<p class="summary">PC Field de Invasión Gamer: <strong>$2.172.000</strong> con tarjeta. MyShop (precios pendientes de validar para otros medios de pago): <strong>$266.570</strong> por silla, mouse, brazo doble y dos cables. Se retira el disco externo de respaldo del presupuesto. El total es provisional hasta confirmar precios sin descuento por transferencia de silla, mouse, brazo y cables de MyShop.</p>
 <section class="budget-breakdown" aria-labelledby="budget-title">
  <h3 id="budget-title">¿Quién paga cada monto?</h3>
  <div class="budget-plan">
@@ -610,11 +610,11 @@ const purchases=[
   "https://www.pcfactory.cl/producto/55093-lg-monitor-gamer-lg-27-fhd-144-hz-ips-27g411a-b-awh"
  ],
  [
-  "Respaldo externo · Toshiba Canvio Basics 2 TB",
-  "Disco duro externo HDD de 2 TB para copias separadas de proyectos, documentos y exportaciones de bases de datos. Se conecta para respaldar y se guarda separado del equipo principal.",
-  149490,
-  "PC Factory · $149.490, otros medios de pago",
-  "https://www.pcfactory.cl/producto/48097-toshiba-disco-externo-2tb-2-5-usb-3-0-canvio-basics-black-a5"
+  "Respaldo externo retirado",
+  "No se incluye la compra del disco externo Toshiba de 2 TB en este presupuesto.",
+  0,
+  "Retirado del plan",
+  ""
  ],
  [
   "UPS Spektra · 600 VA / 360 W",
@@ -693,7 +693,7 @@ const partRoutes=["maquina-de-trabajo","monitor","ssd-externo","proteccion-elect
 const purchaseRows=purchases.map(([name,use,price,source,url],i)=>'<tr><td data-label="Partida"><a class="part-open" href="inversion/'+partRoutes[i]+'.html">'+name+' <span aria-hidden="true">→</span></a><small>'+(partRoutes[i]==='herramientas-y-nube'?'Infraestructura propia':i<10?'Inversión propuesta':'Gestión propuesta')+'</small></td><td data-label="Uso en CALFERS">'+use+'</td><td data-label="Referencia">'+(url?'<a href="'+url+'" target="_blank" rel="noopener">'+source+' ↗</a>':source)+'</td><td data-label="Monto estimado">'+(price===null?'Fuera del total':field('purchase'+i,price,name))+'</td></tr>');
 const purchaseGroups=[
  ['Equipos y estación de trabajo',[0,1,6],'equipos'],
- ['Infraestructura y automatización',[2,3,4,7,8]],
+ ['Infraestructura y automatización',[3,4,7,8]],
  ['Marketing y material comercial',[10]],
  ['Formalización y registro de marca',[9,11],'formalizacion']
 ];
