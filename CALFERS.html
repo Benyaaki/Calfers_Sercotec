@@ -63,9 +63,9 @@
  #proyectos .projects-grid{grid-template-columns:1fr}
  #proyectos .projects-grid article:first-child{grid-column:span 1}
 }
-</style><section class="invest" id="compras"><div class="wrap"><div class="enter"><div class="tag">Plan de inversión</div><h2>Equipar el trabajo.</h2><p>Equipamiento, herramientas y gestión comercial para la puesta en marcha. Valores estimados en pesos chilenos.</p></div><div class="investment-callout">
+</style><section class="invest" id="compras"><div class="wrap"><div class="enter"><div class="tag">Plan de inversión</div><h2>Equipar el trabajo.</h2><p>Equipamiento, herramientas y gestión comercial para la puesta en marcha. Valores estimados en pesos chilenos.</p></div><style>.budget-scenarios{margin:34px 0}.budget-scenarios h3{font-size:clamp(25px,3vw,38px);letter-spacing:-.04em}.budget-scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.budget-scenario-card{border:2px solid #d2bedf;border-radius:24px;background:#fcf7f2;padding:24px;min-width:0}.budget-scenario-card[data-active="true"]{border-color:#392247;background:#ede1f6}.budget-scenario-card button{display:block;width:100%;text-align:left;background:transparent;color:#32213f;border:0;padding:0;cursor:pointer;font:inherit}.budget-scenario-card button:focus-visible{outline:3px solid #8156a7;outline-offset:6px}.budget-scenario-card button span{display:block;font-weight:750;font-size:14px}.budget-scenario-card button strong{display:block;font-size:30px;margin:6px 0 20px;line-height:1.15}.budget-scenario-card dl{margin:0}.budget-scenario-card dl div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 14px;margin:12px 0}.budget-scenario-card dt{font-size:15px}.budget-scenario-card dd{margin:0;font-size:22px;font-weight:800}.budget-scenario-card p{font-size:14px;line-height:1.5}.budget-scenario-card .budget-status{font-size:18px;font-weight:800;border-top:1px solid #d2bedf;padding-top:18px}#activeBudgetLabel{font-weight:800}@media(max-width:650px){.budget-scenario-grid{grid-template-columns:1fr}.budget-scenario-card{padding:22px}}</style><section class="budget-scenarios" aria-labelledby="budget-scenarios-title"><h3 id="budget-scenarios-title">Dos presupuestos para decidir</h3><p>El disco externo está fuera de ambos. Selecciona un escenario para ver sus partidas y la recuperación de inversión.</p><div class="budget-scenario-grid"><article class="budget-scenario-card" data-budget-card="1"><button type="button" data-budget-choice="1" aria-pressed="true"><span>Escenario 1</span><strong>Con mini PC</strong></button><dl><div><dt>Total de compras</dt><dd id="budget1Total"></dd></div><div><dt>Tu desembolso estimado</dt><dd id="budget1Own"></dd></div></dl><p class="budget-status" id="budget1Status"></p><p id="budget1Detail"></p></article><article class="budget-scenario-card" data-budget-card="2"><button type="button" data-budget-choice="2" aria-pressed="false"><span>Escenario 2</span><strong>Sin mini PC</strong></button><dl><div><dt>Total de compras</dt><dd id="budget2Total"></dd></div><div><dt>Tu desembolso estimado</dt><dd id="budget2Own"></dd></div></dl><p class="budget-status" id="budget2Status"></p><p id="budget2Detail"></p></article></div><p id="activeBudgetLabel" role="status"></p></section><div class="investment-callout">
  <div><div class="tag">Costo total cotizado, impuestos incluidos cuando aplican</div><strong id="purchaseTotal"></strong></div>
- <p class="summary">Suma de los precios de las 11 partidas, incluyendo una reserva provisional para contratar una agencia de marketing. Incluye lo que financiaría Sercotec y lo que pagaría CALFERS.</p>
+ <p class="summary">Suma de las partidas del escenario seleccionado, incluyendo una reserva provisional para contratar una agencia de marketing. Incluye lo que financiaría Sercotec y lo que pagaría CALFERS.</p>
 </div>
 <p class="summary">PC Field de Invasión Gamer: <strong>$2.172.000</strong> con tarjeta. MyShop (precios pendientes de validar para otros medios de pago): <strong>$266.570</strong> por silla, mouse, brazo doble y dos cables. Se retira el disco externo de respaldo del presupuesto. El total es provisional hasta confirmar precios sin descuento por transferencia de silla, mouse, brazo y cables de MyShop.</p>
 <section class="budget-breakdown" aria-labelledby="budget-title">
@@ -842,8 +842,8 @@ function renderRecovery(own,total,marketing){
 }
 one('.recovery-controls').addEventListener('input',render);
 one('.fixed-costs').addEventListener('input',render);
-function render(){
- const prices=purchases.map((_,index)=>read('purchase'+index));
+let activeBudgetScenario=1;
+function calculateBudget(prices){
  const [investmentPrices,managementPrices]=[prices.slice(0,10),prices.slice(10)];
  const sum=values=>values.reduce((total,price)=>total+price,0);
  const taxFactor=1.19;
@@ -871,6 +871,26 @@ function render(){
   ownTaxes:taxes,ownExtra:extra,grossInvestment:investment,grossManagement:management,
   subsidyBalanceWithoutRights:budgetLimit-investmentWithoutRights-managementSubsidy
  };
+
+ return {...amounts,total,marketing,investment,management};
+}
+function render(){
+ const basePrices=purchases.map((_,index)=>read('purchase'+index));
+ for(const scenario of [1,2]){
+  const values=basePrices.slice();if(scenario===2)values[4]=0;
+  const budget=calculateBudget(values);
+  one('#budget'+scenario+'Total').textContent=clp(budget.total);
+  one('#budget'+scenario+'Own').textContent=clp(budget.ownBudget);
+  one('#budget'+scenario+'Status').textContent=budget.ownExtra>0?'Nos pasamos: '+clp(budget.ownExtra)+' netos':'Falta asignar: '+clp(budget.subsidyBalance)+' de subsidio';
+  one('#budget'+scenario+'Detail').textContent=budget.ownExtra>0?'Aporte obligatorio '+clp(budget.ownContribution)+' + impuestos '+clp(budget.ownTaxes)+' + exceso neto '+clp(budget.ownExtra)+'.':'Aporte estimado '+clp(budget.ownContribution)+' + impuestos '+clp(budget.ownTaxes)+'. Para completar el plan: aproximadamente '+clp(Math.round(budget.subsidyBalance*1.03*1.19))+' en nuevas compras con IVA incluido.';
+  one('[data-budget-card="'+scenario+'"]').dataset.active=String(scenario===activeBudgetScenario);
+  one('[data-budget-choice="'+scenario+'"]').setAttribute('aria-pressed',String(scenario===activeBudgetScenario));
+ }
+ const selectedPrices=basePrices.slice();if(activeBudgetScenario===2)selectedPrices[4]=0;
+ const amounts=calculateBudget(selectedPrices);
+ const {total,marketing,investment,management}=amounts;
+ one('#activeBudgetLabel').textContent='Viendo escenario '+activeBudgetScenario+': '+(activeBudgetScenario===1?'con mini PC.':'sin mini PC.');
+ one('#purchase4').closest('tr').hidden=activeBudgetScenario===2;
  Object.entries(amounts).forEach(([id,amount])=>{if(one('#'+id))one('#'+id).textContent=clp(amount)});
  renderRecovery(amounts.ownBudget,total,marketing);
  one('#originalResult').textContent=one('#originalInvest').value&&one('#originalManage').value?'Total original '+clp(read('originalInvest')+read('originalManage'))+' · Diferencia en inversión '+clp(investment-read('originalInvest'))+' · Diferencia en gestión '+clp(management-read('originalManage')):'Pendiente de transcribir desde el formulario enviado.';
@@ -908,6 +928,7 @@ all('[data-scenario]').forEach((button,i)=>button.onclick=()=>selectScenario(i))
 one('#incomeWebs').onchange=event=>selectScenario(Number(event.target.value));
 one('.income-options').addEventListener('change',renderIncome);
 renderIncome();
+all('[data-budget-choice]').forEach(button=>button.addEventListener('click',()=>{activeBudgetScenario=Number(button.dataset.budgetChoice);render()}));
 fields.forEach(input=>input.addEventListener('input',()=>{render();save()}));
 function placePortfolioCharacter(){
  const grid=one('.projects-grid'),card=grid.querySelector('[data-mark="R"]'),character=grid.querySelector('.vital-character');
