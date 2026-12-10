@@ -63,11 +63,11 @@
  #proyectos .projects-grid{grid-template-columns:1fr}
  #proyectos .projects-grid article:first-child{grid-column:span 1}
 }
-</style><section class="invest" id="compras"><div class="wrap"><div class="enter"><div class="tag">Plan de inversión</div><h2>Equipar el trabajo.</h2><p>Equipamiento, herramientas y gestión comercial para la puesta en marcha. Valores estimados en pesos chilenos.</p></div><style>.budget-scenarios{margin:34px 0}.budget-scenarios h3{font-size:clamp(25px,3vw,38px);letter-spacing:-.04em}.budget-scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.budget-scenario-card{border:2px solid #d2bedf;border-radius:24px;background:#fcf7f2;padding:24px;min-width:0}.budget-scenario-card[data-active="true"]{border-color:#392247;background:#ede1f6}.budget-scenario-card button{display:block;width:100%;text-align:left;background:transparent;color:#32213f;border:0;padding:0;cursor:pointer;font:inherit}.budget-scenario-card button:focus-visible{outline:3px solid #8156a7;outline-offset:6px}.budget-scenario-card button span{display:block;font-weight:750;font-size:14px}.budget-scenario-card button strong{display:block;font-size:30px;margin:6px 0 20px;line-height:1.15}.budget-scenario-card dl{margin:0}.budget-scenario-card dl div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 14px;margin:12px 0}.budget-scenario-card dt{font-size:15px}.budget-scenario-card dd{margin:0;font-size:22px;font-weight:800}.budget-scenario-card p{font-size:14px;line-height:1.5}.budget-scenario-card .budget-status{font-size:18px;font-weight:800;border-top:1px solid #d2bedf;padding-top:18px}#activeBudgetLabel{font-weight:800}@media(max-width:650px){.budget-scenario-grid{grid-template-columns:1fr}.budget-scenario-card{padding:22px}}</style><section class="budget-scenarios" aria-labelledby="budget-scenarios-title"><h3 id="budget-scenarios-title">Dos presupuestos para decidir</h3><p>Escenario 1: dos monitores y mini PC. Escenario 2: tres monitores, sin mini PC. El escenario 1 incluye SSD interno Maxell y PC de 512 GB. El escenario 2 incluye PC de 512 GB y disco externo Toshiba de 2 TB, sin Maxell ni pasta térmica. Ambos contemplan el recargo de MyShop de $14.660. Selecciona un escenario para ver sus partidas y la recuperación de inversión.</p><div class="budget-scenario-grid"><article class="budget-scenario-card" data-budget-card="1"><button type="button" data-budget-choice="1" aria-pressed="true"><span>Escenario 1</span><strong>Con mini PC</strong></button><dl><div><dt>Total de compras</dt><dd id="budget1Total"></dd></div><div><dt>Tu desembolso estimado</dt><dd id="budget1Own"></dd></div></dl><p class="budget-status" id="budget1Status"></p><p id="budget1Detail"></p></article><article class="budget-scenario-card" data-budget-card="2"><button type="button" data-budget-choice="2" aria-pressed="false"><span>Escenario 2</span><strong>Sin mini PC</strong></button><dl><div><dt>Total de compras</dt><dd id="budget2Total"></dd></div><div><dt>Tu desembolso estimado</dt><dd id="budget2Own"></dd></div></dl><p class="budget-status" id="budget2Status"></p><p id="budget2Detail"></p></article></div><p id="activeBudgetLabel" role="status"></p></section><div class="investment-callout">
+</style><section class="invest" id="compras"><div class="wrap"><div class="enter"><div class="tag">Plan de inversión</div><h2>Equipar el trabajo.</h2><p>Equipamiento, herramientas y gestión comercial para la puesta en marcha. Valores estimados en pesos chilenos.</p></div><style>.budget-scenarios{margin:34px 0}.budget-scenarios h3{font-size:clamp(25px,3vw,38px);letter-spacing:-.04em}.budget-scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.budget-scenario-card{border:2px solid #d2bedf;border-radius:24px;background:#fcf7f2;padding:24px;min-width:0}.budget-scenario-card[data-active="true"]{border-color:#392247;background:#ede1f6}.budget-scenario-card button{display:block;width:100%;text-align:left;background:transparent;color:#32213f;border:0;padding:0;cursor:pointer;font:inherit}.budget-scenario-card button:focus-visible{outline:3px solid #8156a7;outline-offset:6px}.budget-scenario-card button span{display:block;font-weight:750;font-size:14px}.budget-scenario-card button strong{display:block;font-size:30px;margin:6px 0 20px;line-height:1.15}.budget-scenario-card dl{margin:0}.budget-scenario-card dl div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 14px;margin:12px 0}.budget-scenario-card dt{font-size:15px}.budget-scenario-card dd{margin:0;font-size:22px;font-weight:800}.budget-scenario-card p{font-size:14px;line-height:1.5}.budget-scenario-card .budget-status{font-size:18px;font-weight:800;border-top:1px solid #d2bedf;padding-top:18px}#activeBudgetLabel{font-weight:800}@media(max-width:650px){.budget-scenario-grid{grid-template-columns:1fr}.budget-scenario-card{padding:22px}}</style><section class="budget-final"><h3>Presupuesto definitivo</h3><p>PC Field con Ryzen 5 7500F, RTX 5060 Ti de 16 GB, 32 GB DDR5 y SSD de 512 GB. Tres monitores y disco externo Toshiba de 2 TB. Sin mini PC, SSD Maxell ni pasta térmica.</p></section><div class="investment-callout">
  <div><div class="tag">Costo total cotizado, impuestos incluidos cuando aplican</div><strong id="purchaseTotal"></strong></div>
- <p class="summary">Suma de las partidas del escenario seleccionado, incluyendo una reserva provisional para contratar una agencia de marketing. Incluye lo que financiaría Sercotec y lo que pagaría CALFERS.</p>
+ <p class="summary">Suma de las partidas del presupuesto definitivo, incluyendo una reserva provisional para contratar una agencia de marketing. Incluye lo que financiaría Sercotec y lo que pagaría CALFERS.</p>
 </div>
-<p class="summary">Field con tarjeta: $2.257.600 con SSD NVMe de 512 GB en ambos escenarios. MyShop: $281.230, incluido recargo de $14.660. Se mantiene el teclado K650; no se compra pasta térmica.</p>
+<p class="summary">PC Field: $2.257.600 con tarjeta, SSD de 512 GB. MyShop: $281.230, incluido recargo de $14.660. Se mantiene el teclado K650.</p>
 <section class="budget-breakdown" aria-labelledby="budget-title">
  <h3 id="budget-title">¿Quién paga cada monto?</h3>
  <div class="budget-plan">
@@ -78,8 +78,8 @@
   <div><small>Total a pagar por CALFERS</small><strong id="ownBudget"></strong><p><span id="ownContribution"></span> de aporte obligatorio, <span id="ownTaxes"></span> de impuestos y <span id="ownExtra"></span> de costo neto adicional.</p></div>
  </div>
  <details class="budget-method"><summary>Cómo se calcularon los montos</summary>
-  <p>Inversión bruta: <strong id="grossInvestment"></strong>. Gestión bruta: <strong id="grossManagement"></strong>. Se separa el IVA incluido (bruto × 19/119); el mini PC conserva los $49.402 de impuestos de su checkout. Marca y notaría se tratan sin IVA para esta estimación.</p>
-  <p>Subsidio limitado a $3.000.000, inversión hasta $2.800.000 y gestión entre $200.000 y $500.000. El aporte es el 3% del subsidio efectivamente asignado: $90.000 al utilizarlo completo. Impuestos y cualquier exceso se pagan aparte. Importación, derechos finales de marca y precios quedan sujetos a respaldo y aprobación del operador. <a href="https://www.sercotec.cl/wp-content/uploads/2026/08/Bases-Capital-Semilla-Modo-Empleo-O%C2%B4Higgins-2026-1.pdf" target="_blank" rel="noopener">Bases oficiales, puntos 1.1, 1.5, 1.7 y 5.2 ↗</a></p>
+  <p>Inversión bruta: <strong id="grossInvestment"></strong>. Gestión bruta: <strong id="grossManagement"></strong>. Se separa el IVA incluido (bruto × 19/119); se incluye el recargo de MyShop de $14.660. Marca y notaría se tratan sin IVA para esta estimación.</p>
+  <p>Subsidio limitado a $3.000.000, inversión hasta $2.800.000 y gestión entre $200.000 y $500.000. El aporte es el 3% del subsidio efectivamente asignado: $90.000 al utilizarlo completo. Impuestos y cualquier exceso se pagan aparte. Derechos finales de marca y precios quedan sujetos a respaldo y aprobación del operador. <a href="https://www.sercotec.cl/wp-content/uploads/2026/08/Bases-Capital-Semilla-Modo-Empleo-O%C2%B4Higgins-2026-1.pdf" target="_blank" rel="noopener">Bases oficiales, puntos 1.1, 1.5, 1.7 y 5.2 ↗</a></p>
  </details>
 </section>
 <div id="purchases"></div><input type="hidden" id="originalInvest"><input type="hidden" id="originalManage"><p id="originalResult" hidden></p>
@@ -167,7 +167,7 @@
 <div class="wrap finance-details ai-services" id="asistentes-ia">
  <div class="tag">Nuevo servicio</div>
  <h3>Un asistente dentro de cada negocio.</h3>
- <p>Los pilotos de IA local se ejecutarán en la torre Field de Invasión Gamer, separados del mini PC de hosting. La capacidad y disponibilidad se validarán antes de ofrecer un servicio continuo a clientes.</p>
+ <p>Los pilotos de IA local se ejecutarán en la torre Field de Invasión Gamer. La capacidad y disponibilidad se validarán antes de ofrecer un servicio continuo a clientes.</p>
  <div class="ai-plans">
   <article class="enter"><span class="ai-plan-icon" aria-hidden="true">?</span><h4>Responde preguntas</h4><p>Ayuda con manuales, procedimientos y servicios usando información aprobada por el negocio.</p><div class="ai-prices"><small>Implementación</small><strong>$150.000</strong><span>+$5.000 al mes</span></div></article>
   <article class="enter"><span class="ai-plan-icon" aria-hidden="true">⌕</span><h4>Consulta el sistema</h4><p>Consulta datos mediante funciones definidas y respeta los permisos de cada usuario.</p><div class="ai-prices"><small>Implementación</small><strong>$200.000</strong><span>+$10.000 al mes</span></div></article>
@@ -603,22 +603,22 @@ const purchases=[
   "https://invasiongamer.com/pc-gamer-field-ryzen-5-7500f-ryzen-7-8700f-rtx-5070-12gb"
  ],
  [
-  "Dos monitores LG 27G411A-B y brazo doble",
-  "Dos monitores LG de 27 pulgadas, IPS Full HD, hasta 144 Hz, con brazo doble Exelink EXSB2. Confirmar VESA y carga por brazo.",
-  266770,
-  "PC Factory: 2 × $113.390, otros medios de pago. Brazo doble MyShop: $39.990, pendiente de confirmar precio para otros medios de pago",
+  "Tres monitores LG 27G411A-B y brazo doble",
+  "Tres monitores LG de 27 pulgadas, IPS Full HD, hasta 144 Hz. El brazo Exelink EXSB2 sostiene dos pantallas; la tercera utiliza su base original.",
+  380160,
+  "PC Factory: 3 × $113.390, otros medios de pago. Brazo doble MyShop: $39.990; recargo MyShop informado por separado.",
   "https://www.pcfactory.cl/producto/55093-lg-monitor-gamer-lg-27-fhd-144-hz-ips-27g411a-b-awh"
  ],
  [
   "SSD interno Maxell · 240 GB SATA III",
   "Almacenamiento auxiliar para documentos, repositorios y proyectos. SSD interno de 2,5 pulgadas; confirmar puertos SATA, alimentación, montaje y cable de datos en el Field. No es un respaldo externo.",
-  46390,
+  0,
   "PC Factory · $46.390, otros medios de pago · ID 57941",
   "https://www.pcfactory.cl/producto/57941-maxell-unidad-ssd-240gb-sata-iii-2-5"
  ],
  [
   "UPS Spektra · 600 VA / 360 W",
-  "Respaldo temporal del servidor de hosting durante el arranque del generador. Confirmar autonomía con la carga real antes de conectar también la torre.",
+  "Respaldo temporal de equipos de trabajo durante cortes de energía, según su carga eléctrica.",
   52590,
   "PC Factory · otros medios de pago, según captura",
   "https://www.pcfactory.cl/producto/29208-spektra-ups-600va-360w-interactiva"
@@ -626,7 +626,7 @@ const purchases=[
  [
   "Servidor local",
   "Mini PC Intel Core i9‑10980HK, 32 GB de RAM y SSD M.2 de 1 TB para alojar entornos de clientes, pruebas y demostraciones.",
-  309412,
+  0,
   "AliExpress · checkout de 1 unidad",
   "https://es.aliexpress.com/item/1005012490128568.html"
  ],
@@ -646,14 +646,14 @@ const purchases=[
  ],
  [
   "Herramientas y automatización",
-  "n8n Community instalado en el servidor local de CALFERS. Sin costo adicional de licencia ni alojamiento externo en el presupuesto base.",
+  "n8n Community instalado en la torre de trabajo de CALFERS para pruebas y automatizaciones. Sin costo adicional de licencia ni alojamiento externo en el presupuesto base.",
   0,
   "n8n Community · alojamiento propio",
   "https://support.n8n.io/article/can-i-use-your-license-for-my-use-case"
  ],
  [
   "Cableado Ethernet · 2 unidades",
-  "Dos cables Ulink Cat 6 UTP grises de 20 m, para la torre y el servidor de hosting. Confirmar que el largo cubra los recorridos.",
+  "Dos cables Ulink Cat 6 UTP grises de 20 m, para la torre y pruebas de conectividad. Confirmar que el largo cubra los recorridos.",
   13600,
   "MyShop · 2 × $6.800, precio del carro",
   ""
@@ -681,7 +681,7 @@ const purchases=[
  ],
  [
   "Respaldo externo · Toshiba Canvio Basics 2 TB",
-  "Disco duro externo HDD de 2 TB para copias separadas de proyectos, documentos y exportaciones de bases de datos. Solo incluido en el escenario 2.",
+  "Disco duro externo HDD de 2 TB para copias separadas de proyectos, documentos y exportaciones de bases de datos. Incluido en el presupuesto definitivo.",
   149490,
   "PC Factory · $149.490, otros medios de pago",
   "https://www.pcfactory.cl/producto/48097-toshiba-disco-externo-2tb-2-5-usb-3-0-canvio-basics-black-a5"
@@ -707,7 +707,7 @@ const partRoutes=["maquina-de-trabajo","monitor","ssd-externo","proteccion-elect
 const purchaseRows=purchases.map(([name,use,price,source,url],i)=>'<tr><td data-label="Partida"><a class="part-open" href="inversion/'+partRoutes[i]+'.html">'+name+' <span aria-hidden="true">→</span></a><small>'+(partRoutes[i]==='herramientas-y-nube'?'Infraestructura propia':i<10?'Inversión propuesta':'Gestión propuesta')+'</small></td><td data-label="Uso en CALFERS">'+use+'</td><td data-label="Referencia">'+(url?'<a href="'+url+'" target="_blank" rel="noopener">'+source+' ↗</a>':source)+'</td><td data-label="Monto estimado">'+(price===null?'Fuera del total':field('purchase'+i,price,name))+'</td></tr>');
 const purchaseGroups=[
  ['Equipos y estación de trabajo',[0,1,6,13],'equipos'],
- ['Infraestructura y automatización',[2,3,4,7,8,12]],
+ ['Infraestructura y automatización',[3,7,8,12]],
  ['Marketing y material comercial',[10]],
  ['Formalización y registro de marca',[9,11],'formalizacion']
 ];
@@ -856,7 +856,7 @@ function renderRecovery(own,total,marketing){
 }
 one('.recovery-controls').addEventListener('input',render);
 one('.fixed-costs').addEventListener('input',render);
-let activeBudgetScenario=1;
+
 function calculateBudget(prices){
  const [investmentPrices,managementPrices]=[prices.slice(0,10),prices.slice(10,12)];
  const sum=values=>values.reduce((total,price)=>total+price,0);
@@ -890,29 +890,9 @@ function calculateBudget(prices){
  return {...amounts,total,marketing,investment,management};
 }
 function render(){
- const basePrices=purchases.map((_,index)=>read('purchase'+index));
- for(const scenario of [1,2]){
-  const values=basePrices.slice();if(scenario===2){values[4]=0;values[1]+=113390;values[0]=2257600;values[2]=0;}else values[12]=0;
-  const budget=calculateBudget(values);
-  one('#budget'+scenario+'Total').textContent=clp(budget.total);
-  one('#budget'+scenario+'Own').textContent=clp(budget.ownBudget);
-  one('#budget'+scenario+'Status').textContent=budget.ownExtra>0?'Nos pasamos: '+clp(budget.ownExtra)+' netos':'Falta asignar: '+clp(budget.subsidyBalance)+' de subsidio';
-  one('#budget'+scenario+'Detail').textContent=budget.ownExtra>0?'Aporte obligatorio '+clp(budget.ownContribution)+' + impuestos '+clp(budget.ownTaxes)+' + exceso neto '+clp(budget.ownExtra)+'.':'Aporte estimado '+clp(budget.ownContribution)+' + impuestos '+clp(budget.ownTaxes)+'. Para completar el plan: aproximadamente '+clp(Math.round(budget.subsidyBalance*1.03*1.19))+' en nuevas compras con IVA incluido.';
-  one('[data-budget-card="'+scenario+'"]').dataset.active=String(scenario===activeBudgetScenario);
-  one('[data-budget-choice="'+scenario+'"]').setAttribute('aria-pressed',String(scenario===activeBudgetScenario));
- }
- const selectedPrices=basePrices.slice();if(activeBudgetScenario===2){selectedPrices[4]=0;selectedPrices[1]+=113390;selectedPrices[0]=2257600;selectedPrices[2]=0;}else selectedPrices[12]=0;
+ const selectedPrices=purchases.map((_,index)=>read('purchase'+index));
  const amounts=calculateBudget(selectedPrices);
  const {total,marketing,investment,management}=amounts;
- one('#activeBudgetLabel').textContent='Viendo escenario '+activeBudgetScenario+': '+(activeBudgetScenario===1?'con mini PC y dos monitores.':'sin mini PC y con tres monitores.');
- const monitorRow=one('#purchase1').closest('tr');
- monitorRow.querySelector('.part-open').innerHTML=(activeBudgetScenario===1?'Dos':'Tres')+' monitores LG 27G411A-B y brazo doble <span aria-hidden="true">→</span>';
- monitorRow.cells[1].textContent=activeBudgetScenario===1?purchases[1][1]:'Tres monitores LG de 27 pulgadas, IPS Full HD, hasta 144 Hz. El brazo Exelink EXSB2 sostiene dos pantallas; la tercera utiliza su base original.';
- monitorRow.cells[2].querySelector('a').textContent='PC Factory: '+(activeBudgetScenario===1?'2':'3')+' × $113.390, otros medios de pago. Brazo doble MyShop: $39.990, pendiente de confirmar precio para otros medios de pago ↗';
- one('#purchase4').closest('tr').hidden=activeBudgetScenario===2;
- one('#purchase12').closest('tr').hidden=activeBudgetScenario===1;
- one('#purchase2').closest('tr').hidden=activeBudgetScenario===2;
- const pcRow=one('#purchase0').closest('tr');pcRow.cells[1].textContent=purchases[0][1];
  Object.entries(amounts).forEach(([id,amount])=>{if(one('#'+id))one('#'+id).textContent=clp(amount)});
  renderRecovery(amounts.ownBudget,total,marketing);
  one('#originalResult').textContent=one('#originalInvest').value&&one('#originalManage').value?'Total original '+clp(read('originalInvest')+read('originalManage'))+' · Diferencia en inversión '+clp(investment-read('originalInvest'))+' · Diferencia en gestión '+clp(management-read('originalManage')):'Pendiente de transcribir desde el formulario enviado.';
@@ -950,7 +930,6 @@ all('[data-scenario]').forEach((button,i)=>button.onclick=()=>selectScenario(i))
 one('#incomeWebs').onchange=event=>selectScenario(Number(event.target.value));
 one('.income-options').addEventListener('change',renderIncome);
 renderIncome();
-all('[data-budget-choice]').forEach(button=>button.addEventListener('click',()=>{activeBudgetScenario=Number(button.dataset.budgetChoice);render()}));
 fields.forEach(input=>input.addEventListener('input',()=>{render();save()}));
 function placePortfolioCharacter(){
  const grid=one('.projects-grid'),card=grid.querySelector('[data-mark="R"]'),character=grid.querySelector('.vital-character');
