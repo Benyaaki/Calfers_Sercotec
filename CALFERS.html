@@ -67,7 +67,7 @@
  <div><div class="tag">Costo total cotizado, impuestos incluidos cuando aplican</div><strong id="purchaseTotal"></strong></div>
  <p class="summary">Suma de las partidas del presupuesto definitivo, incluyendo una reserva provisional para contratar una agencia de marketing. Incluye lo que financiaría Sercotec y lo que pagaría CALFERS.</p>
 </div>
-<p class="summary">PC Field: $2.396.700 con tarjeta, SSD de 512 GB. MyShop: $304.429 con Mercado Pago, incluido el brazo individual y el recargo de $15.869. Se mantiene el teclado K650.</p>
+<p class="summary">PC Field: $2.396.700 con tarjeta, SSD de 512 GB. MyShop: $310.232 en cotización Nº 2.015.603, con Mercado Pago y despacho. PC Factory: monitores LG de 25″, ID 56755. Se mantiene el teclado K650.</p>
 <section class="budget-breakdown" aria-labelledby="budget-title">
  <h3 id="budget-title">¿Quién paga cada monto?</h3>
  <div class="budget-plan">
@@ -603,11 +603,11 @@ const purchases=[
   "https://invasiongamer.com/pc-gamer-field-ryzen-5-7500f-ryzen-7-8700f-rtx-5070-12gb"
  ],
  [
-  "Tres monitores LG y brazos de soporte",
-  "3 monitores LG 27G411A-B: $113.390 cada uno, total $340.170. Brazo doble Exelink EXSB2: $39.990. Brazo individual EXSB1: $27.990. Total categoría: $408.150.",
+  "Tres monitores LG de 25″ y brazos de soporte",
+  "3 monitores LG 25G523B-B de 25″ y 200 Hz: $113.390 cada uno, total $340.170. Brazo doble Exelink EXSB2: $39.990. Brazo individual EXSB1: $27.990. Total categoría: $408.150.",
   408150,
-  "PC Factory: 3 monitores × $113.390 = $340.170. MyShop: brazos $39.990 y $27.990, antes del recargo de Mercado Pago.",
-  "https://www.pcfactory.cl/producto/55093-lg-monitor-gamer-lg-27-fhd-144-hz-ips-27g411a-b-awh"
+  "PC Factory: 3 monitores LG 25G523B-B, ID 56755 × $113.390 = $340.170. MyShop: brazos $39.990 y $27.990, antes del recargo de Mercado Pago.",
+  "https://www.pcfactory.cl/producto/56755-lg-monitor-gamer-lg-25-ultragear-fhd-200hz-ips-1ms-25g523b-b-awh"
  ],
  [
   "SSD interno Maxell · 240 GB SATA III",
@@ -688,9 +688,16 @@ const purchases=[
  ],
  [
   "Recargo Mercado Pago · MyShop",
-  "Recargo del pedido MyShop por Mercado Pago: $15.869. Total del carrito con ambos brazos: $304.429. Se contabiliza una sola vez.",
+  "Recargo Mercado Pago $15.869 según el carrito. La cotización MyShop Nº 2.015.603 totaliza $310.232 con despacho.",
   15869,
   "MyShop · recargo Mercado Pago según captura",
+  ""
+ ],
+ [
+  "Despacho MyShop",
+  "Despacho a domicilio según cotización Nº 2.015.603. Estimación bruta $5.803; el total de la cotización es $310.232.",
+  5803,
+  "MyShop · cotización 2.015.603, despacho a Olivar",
   ""
  ]
 ];
@@ -703,11 +710,11 @@ const scenarios=[3,5,7].map((webs,index)=>({
 }));
 let selectedScenario=0;
 const field=(id,value,label)=>'<input type="number" min="0" step="1" id="'+id+'" value="'+value+'" aria-label="'+label+'">';
-const partRoutes=["maquina-de-trabajo","monitor","ssd-externo","proteccion-electrica","servidor-local","mini-pc-ia","perifericos","herramientas-y-nube","cableado-ethernet","formalizacion","marketing","formalizacion","respaldo-externo","recargo-myshop"];
-const purchaseRows=purchases.map(([name,use,price,source,url],i)=>'<tr><td data-label="Partida"><a class="part-open" href="inversion/'+partRoutes[i]+'.html">'+name+' <span aria-hidden="true">→</span></a><small>'+(partRoutes[i]==='herramientas-y-nube'?'Infraestructura propia':(i<10||i===12)?'Inversión propuesta':'Gestión propuesta')+'</small></td><td data-label="Uso en CALFERS">'+use.replaceAll('; ','<br>')+'</td><td data-label="Referencia">'+(url?'<a href="'+url+'" target="_blank" rel="noopener">'+source+' ↗</a>':source)+'</td><td data-label="Monto estimado">'+(price===null?'Fuera del total':field('purchase'+i,price,name))+'</td></tr>');
+const partRoutes=["maquina-de-trabajo","monitor","ssd-externo","proteccion-electrica","servidor-local","mini-pc-ia","perifericos","herramientas-y-nube","cableado-ethernet","formalizacion","marketing","formalizacion","respaldo-externo","recargo-myshop","recargo-myshop"];
+const purchaseRows=purchases.map(([name,use,price,source,url],i)=>'<tr><td data-label="Partida"><a class="part-open" href="inversion/'+partRoutes[i]+'.html">'+name+' <span aria-hidden="true">→</span></a><small>'+(partRoutes[i]==='herramientas-y-nube'?'Infraestructura propia':(i<10||i===12||i===13)?'Inversión propuesta':'Gestión propuesta')+'</small></td><td data-label="Uso en CALFERS">'+use.replaceAll('; ','<br>')+'</td><td data-label="Referencia">'+(url?'<a href="'+url+'" target="_blank" rel="noopener">'+source+' ↗</a>':source)+'</td><td data-label="Monto estimado">'+(price===null?'Fuera del total':field('purchase'+i,price,name))+'</td></tr>');
 const purchaseGroups=[
  ['Equipos y estación de trabajo',[0,1,6],'equipos'],
- ['Infraestructura y automatización',[3,7,8,12]],
+ ['Infraestructura y automatización',[3,7,8,12,13]],
  ['Marketing y material comercial',[10]],
  ['Formalización y registro de marca',[9,11],'formalizacion']
 ];
