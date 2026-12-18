@@ -67,7 +67,7 @@
  <div><div class="tag">Costo total cotizado, impuestos incluidos cuando aplican</div><strong id="purchaseTotal"></strong></div>
  <p class="summary">Suma de las partidas del presupuesto definitivo, incluyendo una reserva provisional para contratar una agencia de marketing. Incluye lo que financiaría Sercotec y lo que pagaría CALFERS.</p>
 </div>
-<p class="summary">PC Field: $2.396.700 con tarjeta, SSD de 512 GB. MyShop: $310.232 en cotización Nº 2.015.603, con Mercado Pago y despacho. PC Factory: monitores LG de 25″, ID 56755. Se mantiene el teclado K650.</p>
+<p class="summary">PC Field: $2.396.700 con tarjeta, SSD de 512 GB. MyShop: $310.232 en cotización Nº 2.015.603, con Mercado Pago y despacho. PC Factory: cotización Nº 100092568, entrega inmediata sin despacho, $437.940. Pago depósito por confirmar para compra asistida. Se mantiene el teclado K650.</p>
 <section class="budget-breakdown" aria-labelledby="budget-title">
  <h3 id="budget-title">¿Quién paga cada monto?</h3>
  <div class="budget-plan">
@@ -79,7 +79,7 @@
  </div>
  <details class="budget-method"><summary>Cómo se calcularon los montos</summary>
   <p>Inversión bruta: <strong id="grossInvestment"></strong>. Gestión bruta: <strong id="grossManagement"></strong>. Se separa el IVA incluido (bruto × 19/119); el recargo de Mercado Pago de MyShop se suma una sola vez como partida separada. Se separa el IVA de la publicación de marca; los derechos INAPI y la reserva notarial se tratan sin IVA.</p>
-  <p>Subsidio limitado a $3.000.000, inversión hasta $2.800.000 y gestión entre $200.000 y $500.000. El aporte es el 3% del subsidio efectivamente asignado: $90.000 al utilizarlo completo. Impuestos y cualquier exceso se pagan aparte. Derechos finales de marca y precios quedan sujetos a respaldo y aprobación del operador. <a href="https://www.sercotec.cl/wp-content/uploads/2026/08/Bases-Capital-Semilla-Modo-Empleo-O%C2%B4Higgins-2026-1.pdf" target="_blank" rel="noopener">Bases oficiales, puntos 1.1, 1.5, 1.7 y 5.2 ↗</a></p>
+  <p>Subsidio limitado a $3.000.000, inversión hasta $2.800.000 y gestión entre $200.000 y $500.000. El aporte contractual informado es $90.000. Para estimar, se asigna primero la parte de gestión y luego el resto a inversión. Impuestos y cualquier exceso se pagan aparte. Derechos finales de marca y precios quedan sujetos a respaldo y aprobación del operador. <a href="https://www.sercotec.cl/wp-content/uploads/2026/08/Bases-Capital-Semilla-Modo-Empleo-O%C2%B4Higgins-2026-1.pdf" target="_blank" rel="noopener">Bases oficiales, puntos 1.1, 1.5, 1.7 y 5.2 ↗</a></p>
  </details>
 </section>
 <div id="purchases"></div><input type="hidden" id="originalInvest"><input type="hidden" id="originalManage"><p id="originalResult" hidden></p>
@@ -604,9 +604,9 @@ const purchases=[
  ],
  [
   "Tres monitores LG de 25″ y brazos de soporte",
-  "3 monitores LG 25G523B-B de 25″ y 200 Hz: $113.390 cada uno, total $340.170. Brazo doble Exelink EXSB2: $39.990. Brazo individual EXSB1: $27.990. Total categoría: $408.150.",
-  408150,
-  "PC Factory: 3 monitores LG 25G523B-B, ID 56755 × $113.390 = $340.170. MyShop: brazos $39.990 y $27.990, antes del recargo de Mercado Pago.",
+  "3 monitores LG 25G523B-B de 25″ y 200 Hz: $109.990 cada uno, total $329.970. Brazo doble Exelink EXSB2: $39.990. Brazo individual EXSB1: $27.990. Total categoría: $397.950.",
+  397950,
+  "PC Factory: cotización 100092568, 3 monitores LG 25G523B-B × $109.990 con IVA = $329.970. MyShop: brazos $39.990 y $27.990, antes del recargo de Mercado Pago.",
   "https://www.pcfactory.cl/producto/56755-lg-monitor-gamer-lg-25-ultragear-fhd-200hz-ips-1ms-25g523b-b-awh"
  ],
  [
@@ -618,9 +618,9 @@ const purchases=[
  ],
  [
   "UPS Spektra · 600 VA / 360 W",
-  "1 UPS Spektra interactiva 600 VA / 360 W: $52.590, otros medios de pago.",
-  52590,
-  "PC Factory · otros medios de pago, según captura",
+  "1 UPS Spektra interactiva 600 VA / 360 W: $49.990 con IVA, según cotización 100092568.",
+  49990,
+  "PC Factory · cotización 100092568, entrega inmediata y pago depósito",
   "https://www.pcfactory.cl/producto/29208-spektra-ups-600va-360w-interactiva"
  ],
  [
@@ -639,9 +639,9 @@ const purchases=[
  ],
  [
   "Periféricos y mobiliario",
-  "Silla Vertagear SL1800 $149.990; mouse Logitech Lift $56.990; teclado Logitech K650 $47.390; webcam Gear autofocus 2K $13.690.",
-  268060,
-  "MyShop · carrito antes del recargo; PC Factory · precios con otros medios de pago",
+  "Silla Vertagear SL1800 $149.990; mouse Logitech Lift $56.990; teclado Logitech K650 $44.990; webcam Gear autofocus 2K $12.990.",
+  264960,
+  "MyShop · carrito antes del recargo; PC Factory · cotización 100092568",
   "https://www.pcfactory.cl/producto/47352-logitech-teclado-inalambrico-signature-k650--grafito"
  ],
  [
@@ -878,10 +878,11 @@ function calculateBudget(prices){
  const netInvestment=otherTaxableInvestment/taxFactor+serverPrice+automationPrice-miniPcTaxes+investmentPrices[9]-trademarkPublication+trademarkPublication/taxFactor;
  const [marketing,formalization]=managementPrices;
  const netManagement=marketing/taxFactor+formalization;
+ const contribution=Math.min(90000,Math.round(netInvestment+netManagement));
  const managementSubsidy=Math.round(Math.min(netManagement/(1+contributionRate),500000,budgetLimit));
- const investmentSubsidy=Math.round(Math.min(netInvestment/(1+contributionRate),2800000,budgetLimit-managementSubsidy));
+ const managementContribution=Math.min(contribution,Math.max(0,Math.round(netManagement)-managementSubsidy));
+ const investmentSubsidy=Math.max(0,Math.round(Math.min(netInvestment-(contribution-managementContribution),2800000,budgetLimit-managementSubsidy)));
  const subsidy=investmentSubsidy+managementSubsidy;
- const contribution=Math.round(subsidy*contributionRate);
  const investment=sum(investmentPrices)+externalPrice,management=sum(managementPrices);
  const total=investment+management;
  const taxes=Math.round(total-netInvestment-netManagement);
