@@ -67,7 +67,7 @@
  <div><div class="tag">Costo total cotizado, impuestos incluidos cuando aplican</div><strong id="purchaseTotal"></strong></div>
  <p class="summary">Suma de las partidas del presupuesto definitivo, incluyendo una reserva provisional para contratar una agencia de marketing. Incluye lo que financiaría Sercotec y lo que pagaría CALFERS.</p>
 </div>
-<p class="summary">PC Field: $2.396.700 con tarjeta, SSD de 512 GB. MyShop: $281.630, con el recargo incluido en cada precio por artículo. Se mantiene el teclado K650.</p>
+<p class="summary">PC Field: $2.396.700 con tarjeta, SSD de 512 GB. MyShop: $304.429 con Mercado Pago, incluido el brazo individual y el recargo de $15.869. Se mantiene el teclado K650.</p>
 <section class="budget-breakdown" aria-labelledby="budget-title">
  <h3 id="budget-title">¿Quién paga cada monto?</h3>
  <div class="budget-plan">
@@ -78,7 +78,7 @@
   <div><small>Total a pagar por CALFERS</small><strong id="ownBudget"></strong><p><span id="ownContribution"></span> de aporte obligatorio, <span id="ownTaxes"></span> de impuestos y <span id="ownExtra"></span> de costo neto adicional.</p></div>
  </div>
  <details class="budget-method"><summary>Cómo se calcularon los montos</summary>
-  <p>Inversión bruta: <strong id="grossInvestment"></strong>. Gestión bruta: <strong id="grossManagement"></strong>. Se separa el IVA incluido (bruto × 19/119); el recargo MyShop ya está incluido en los artículos. Se separa el IVA de la publicación de marca; los derechos INAPI y la reserva notarial se tratan sin IVA.</p>
+  <p>Inversión bruta: <strong id="grossInvestment"></strong>. Gestión bruta: <strong id="grossManagement"></strong>. Se separa el IVA incluido (bruto × 19/119); el recargo de Mercado Pago de MyShop se suma una sola vez como partida separada. Se separa el IVA de la publicación de marca; los derechos INAPI y la reserva notarial se tratan sin IVA.</p>
   <p>Subsidio limitado a $3.000.000, inversión hasta $2.800.000 y gestión entre $200.000 y $500.000. El aporte es el 3% del subsidio efectivamente asignado: $90.000 al utilizarlo completo. Impuestos y cualquier exceso se pagan aparte. Derechos finales de marca y precios quedan sujetos a respaldo y aprobación del operador. <a href="https://www.sercotec.cl/wp-content/uploads/2026/08/Bases-Capital-Semilla-Modo-Empleo-O%C2%B4Higgins-2026-1.pdf" target="_blank" rel="noopener">Bases oficiales, puntos 1.1, 1.5, 1.7 y 5.2 ↗</a></p>
  </details>
 </section>
@@ -603,10 +603,10 @@ const purchases=[
   "https://invasiongamer.com/pc-gamer-field-ryzen-5-7500f-ryzen-7-8700f-rtx-5070-12gb"
  ],
  [
-  "Tres monitores LG 27G411A-B y brazo doble",
-  "3 monitores LG 27G411A-B: $113.390 cada uno, total $340.170. Brazo doble Exelink EXSB2: $42.189. Total categoría: $382.359.",
-  382359,
-  "PC Factory: 3 monitores × $113.390 = $340.170. MyShop: brazo doble $42.189, otros medios de pago.",
+  "Tres monitores LG y brazos de soporte",
+  "3 monitores LG 27G411A-B: $113.390 cada uno, total $340.170. Brazo doble Exelink EXSB2: $39.990. Brazo individual EXSB1: $27.990. Total categoría: $408.150.",
+  408150,
+  "PC Factory: 3 monitores × $113.390 = $340.170. MyShop: brazos $39.990 y $27.990, antes del recargo de Mercado Pago.",
   "https://www.pcfactory.cl/producto/55093-lg-monitor-gamer-lg-27-fhd-144-hz-ips-27g411a-b-awh"
  ],
  [
@@ -639,9 +639,9 @@ const purchases=[
  ],
  [
   "Periféricos y mobiliario",
-  "Silla Vertagear SL1800 $164.569; mouse Logitech Lift $60.124; teclado Logitech K650 $47.390; webcam Gear autofocus 2K $13.690.",
-  285773,
-  "MyShop y PC Factory · otros medios de pago · precios revisados el 15 de diciembre de 2026",
+  "Silla Vertagear SL1800 $149.990; mouse Logitech Lift $56.990; teclado Logitech K650 $47.390; webcam Gear autofocus 2K $13.690.",
+  268060,
+  "MyShop · carrito antes del recargo; PC Factory · precios con otros medios de pago",
   "https://www.pcfactory.cl/producto/47352-logitech-teclado-inalambrico-signature-k650--grafito"
  ],
  [
@@ -653,9 +653,9 @@ const purchases=[
  ],
  [
   "Cableado Ethernet · 2 unidades",
-  "2 cables Ulink Cat 6 UTP de 20 metros: $7.374 cada uno. Total: $14.748.",
-  14748,
-  "MyShop · 2 × $7.374 = $14.748, otros medios de pago",
+  "2 cables Ulink Cat 6 UTP de 20 metros: $6.800 cada uno. Total: $13.600.",
+  13600,
+  "MyShop · 2 × $6.800 = $13.600, antes del recargo",
   ""
  ],
  [
@@ -687,10 +687,10 @@ const purchases=[
   "https://www.pcfactory.cl/producto/48097-toshiba-disco-externo-2tb-2-5-usb-3-0-canvio-basics-black-a5"
  ],
  [
-  "Recargo MyShop ya incluido",
-  "Los precios por artículo ya incluyen otros medios de pago. Total MyShop $281.630; no sumar nuevamente el recargo del carro.",
-  0,
-  "MyShop · recargo según resumen de compra",
+  "Recargo Mercado Pago · MyShop",
+  "Recargo del pedido MyShop por Mercado Pago: $15.869. Total del carrito con ambos brazos: $304.429. Se contabiliza una sola vez.",
+  15869,
+  "MyShop · recargo Mercado Pago según captura",
   ""
  ]
 ];
@@ -704,10 +704,10 @@ const scenarios=[3,5,7].map((webs,index)=>({
 let selectedScenario=0;
 const field=(id,value,label)=>'<input type="number" min="0" step="1" id="'+id+'" value="'+value+'" aria-label="'+label+'">';
 const partRoutes=["maquina-de-trabajo","monitor","ssd-externo","proteccion-electrica","servidor-local","mini-pc-ia","perifericos","herramientas-y-nube","cableado-ethernet","formalizacion","marketing","formalizacion","respaldo-externo","recargo-myshop"];
-const purchaseRows=purchases.map(([name,use,price,source,url],i)=>'<tr><td data-label="Partida"><a class="part-open" href="inversion/'+partRoutes[i]+'.html">'+name+' <span aria-hidden="true">→</span></a><small>'+(partRoutes[i]==='herramientas-y-nube'?'Infraestructura propia':i<10?'Inversión propuesta':'Gestión propuesta')+'</small></td><td data-label="Uso en CALFERS">'+use.replaceAll('; ','<br>')+'</td><td data-label="Referencia">'+(url?'<a href="'+url+'" target="_blank" rel="noopener">'+source+' ↗</a>':source)+'</td><td data-label="Monto estimado">'+(price===null?'Fuera del total':field('purchase'+i,price,name))+'</td></tr>');
+const purchaseRows=purchases.map(([name,use,price,source,url],i)=>'<tr><td data-label="Partida"><a class="part-open" href="inversion/'+partRoutes[i]+'.html">'+name+' <span aria-hidden="true">→</span></a><small>'+(partRoutes[i]==='herramientas-y-nube'?'Infraestructura propia':(i<10||i===12)?'Inversión propuesta':'Gestión propuesta')+'</small></td><td data-label="Uso en CALFERS">'+use.replaceAll('; ','<br>')+'</td><td data-label="Referencia">'+(url?'<a href="'+url+'" target="_blank" rel="noopener">'+source+' ↗</a>':source)+'</td><td data-label="Monto estimado">'+(price===null?'Fuera del total':field('purchase'+i,price,name))+'</td></tr>');
 const purchaseGroups=[
  ['Equipos y estación de trabajo',[0,1,6],'equipos'],
- ['Infraestructura y automatización',[3,7,8]],
+ ['Infraestructura y automatización',[3,7,8,12]],
  ['Marketing y material comercial',[10]],
  ['Formalización y registro de marca',[9,11],'formalizacion']
 ];
@@ -716,7 +716,7 @@ one('#purchases').innerHTML=purchaseGroups.map(([name,rows,character],index)=>{
  const illustration=character?'<img class="purchase-character" src="assets/personaje-'+character+'.webp" alt="" decoding="async" loading="lazy">':'';
  const grip=illustration.replace('class="purchase-character"','class="purchase-character purchase-grip"');
  return '<section class="purchase-group'+(character?' purchase-group-'+character:'')+'" aria-labelledby="'+titleId+'"><h3 id="'+titleId+'">'+name+'</h3>'+illustration+
-  '<div class="table"><table aria-labelledby="'+titleId+'">'+"<thead><tr><th>Partida</th><th>Uso en CALFERS</th><th>Referencia inicial</th><th>Monto estimado</th></tr></thead>"+
+  '<div class="table"><table aria-labelledby="'+titleId+'">'+"<thead><tr><th>Partida</th><th>Uso en CALFERS</th><th>Referencia</th><th>Monto estimado</th></tr></thead>"+
   '<tbody>'+rows.map(i=>purchaseRows[i]).join('')+'</tbody></table></div>'+grip+'</section>';
 }).join('');
 const fields=all('#purchases input, #originalInvest, #originalManage');
